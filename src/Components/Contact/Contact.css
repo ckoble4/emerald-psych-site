@@ -1,0 +1,63 @@
+#ContactInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.fnt-plain {
+    font-family: Arial;
+    font-style: normal;
+}
+
+a.fnt-plain {
+    text-decoration: none;
+    padding-bottom: 1em;
+}
+
+.map {
+    height: 75vh;
+}
+
+input, textarea {
+    background-color: #eeeeee;
+    border-radius: 5px;
+    border: 1px solid #cccccc;
+    font-weight: 500;
+    font-size: .9em;
+}
+
+.form-cont {
+    align-content: flex-start;
+}
+
+.form-el {
+    padding: 0px 5px;
+}
+
+.form-btn {
+    justify-content: center;
+    padding: 10px 5px;
+}
+
+#submitBtn {
+    width: 65%;
+    height: 2em;
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: 500;
+    padding-top: .2em;
+    text-decoration: none;
+    border-radius: 20px;
+    border: 0px;
+    background-color: #13752f;
+    color: #ffffff;
+}
+
+#submitBtn:disabled {
+    background-color: #929c95;
+    color: #ffffff;
+}
+
+.captcha {
+    justify-content: center;
+    padding: 25px 0px 10px 0px;
+}
