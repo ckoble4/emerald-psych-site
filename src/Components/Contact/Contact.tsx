@@ -7,8 +7,9 @@ import "./Contact.css";
 type ContactProps = {};
 type ContactState = { name: string, email: string, phone: string, message: string, capReady: boolean, successAlert: boolean, errorAlert: boolean };
 
-const SERVER_URL = process.env.REACT_APP_API_URL || "http://localhost:3001/api/mail";
-const RECAPTCHA_SITE_KEY = process.env.REACT_APP_RECAPTCHA_SITE_KEY || "";
+const SERVER_URL = (process.env.REACT_APP_API_URL || "").trim();
+const DEMO_MODE = !SERVER_URL;
+const RECAPTCHA_SITE_KEY = (process.env.REACT_APP_RECAPTCHA_SITE_KEY || "").trim();
 
 export default class Contact extends React.Component<ContactProps, ContactState> {
     constructor(props: ContactProps) {
@@ -27,6 +28,9 @@ export default class Contact extends React.Component<ContactProps, ContactState>
 
     async handleSubmit(event: { preventDefault: () => void; }) {
         event.preventDefault();
+        if (DEMO_MODE) {
+            return;
+        }
         const data = {
             "name": this.state.name,
             "phone": this.state.phone,
@@ -177,7 +181,7 @@ export default class Contact extends React.Component<ContactProps, ContactState>
                         <div className="col-12 form-el">
                             <textarea className="col-12" value={this.state.message} onChange={(e) => this.setState({ message: e.target.value })}></textarea>
                         </div>
-                        {RECAPTCHA_SITE_KEY ? (
+                        {!DEMO_MODE && RECAPTCHA_SITE_KEY ? (
                             <div className="captcha">
                                 <ReCAPTCHA
                                     sitekey={RECAPTCHA_SITE_KEY}
@@ -187,14 +191,20 @@ export default class Contact extends React.Component<ContactProps, ContactState>
                                 />
                             </div>
                         ) : null}
+                        {DEMO_MODE ? (
+                            <Alert variant="info" className="mt-3">
+                                Archived 2022 demo — contact form submissions are disabled.
+                            </Alert>
+                        ) : null}
                         <div className="col-12 form-btn">
                             <button
                                 id="submitBtn"
                                 type="submit"
                                 value="submit"
-                                disabled={!this.state.capReady || !(this.state.phone.length > 0 || this.state.email.length > 0)}>
-                                {!this.state.capReady ? "Please Verify Above" :
-                                    (this.state.phone.length > 0 || this.state.email.length > 0) ? "Submit Information" : "Please Enter Info"}
+                                disabled={DEMO_MODE || !this.state.capReady || !(this.state.phone.length > 0 || this.state.email.length > 0)}>
+                                {DEMO_MODE ? "Archived Demo (Disabled)" :
+                                    !this.state.capReady ? "Please Verify Above" :
+                                        (this.state.phone.length > 0 || this.state.email.length > 0) ? "Submit Information" : "Please Enter Info"}
                             </button>
                         </div>
                         <Alert variant="success" hidden={!this.state.successAlert}>

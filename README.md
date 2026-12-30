@@ -11,10 +11,10 @@ All personal contact details, staff names, street addresses, map embeds, and thi
 - Axios + Google reCAPTCHA (contact form backed by `emerald-psych-server`)
 
 ## Environment Variables
-Optional `.env` values for local testing:
+Optional `.env` values for local testing (leave unset for static demo hosting):
 
-- `REACT_APP_API_URL` (default: `http://localhost:3001/api/mail`)
-- `REACT_APP_RECAPTCHA_SITE_KEY` (leave blank to omit reCAPTCHA locally)
+- `REACT_APP_API_URL` (leave blank to disable form submissions in static demo mode)
+- `REACT_APP_RECAPTCHA_SITE_KEY` (leave blank to omit reCAPTCHA)
 
 ## Local Setup
 ```bash
