@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./Home.css";
 
 interface PageHeaderProps {
@@ -55,9 +56,9 @@ export default class Home extends React.Component<PageHeaderProps> {
                                 and help them live with better management of their mental health. We offer personalized attention and
                                 connection with our patients and are available to provide an appointment quickly to best meet your needs.
                             </p>
-                            <a href="/services" className="self-link" target="_self">
+                            <Link to="/services" className="self-link">
                                 Learn More
-                            </a>
+                            </Link>
                         </div>
                         <div className="col-sm-12 col-lg-5">
                             <img className="contain" alt="stones" src="stone.jpg">
@@ -75,9 +76,9 @@ export default class Home extends React.Component<PageHeaderProps> {
                             realistic solutions and recommendations to improve your quality of life. Call us today to schedule a counseling
                             appointment.
                         </p>
-                        <a href="/contact" className="self-link" target="_self">
+                        <Link to="/contact" className="self-link">
                             Contact Us
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </div>

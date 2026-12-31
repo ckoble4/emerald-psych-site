@@ -1,6 +1,6 @@
 import React from 'react';
 import './SiteHeader.css';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { Navbar, Dropdown, DropdownButton } from 'react-bootstrap';
 
 interface SiteHeaderProps {
@@ -13,7 +13,7 @@ export default class SiteHeader extends React.Component<SiteHeaderProps> {
             <Navbar sticky="top">
                 <span className={this.props.pageWidth >= 800 ? "fullNav" : "hideNav"}>
                     <div className="row jc-left no-pad">
-                        <img className="logo" src="logo.png">
+                        <img className="logo" src="logo.png" alt="Emerald Psychological Services logo">
                         </img>
                     </div>
                     <span>
@@ -33,23 +33,23 @@ export default class SiteHeader extends React.Component<SiteHeaderProps> {
                 </span>
                 <span className={this.props.pageWidth < 800 ? "mobileNav" : "hideNav"}>
                     <div className="row jc-left">
-                        <img className="logo" src="logo.png">
+                        <img className="logo" src="logo.png" alt="Emerald Psychological Services logo">
                         </img>
                     </div>
                     <span>
                     </span>
                     <Dropdown>
                         <DropdownButton title="Menu" id="menuDropdown" align="end">
-                            <Dropdown.Item href="/">
+                            <Dropdown.Item as={Link} to="/">
                                 Home
                             </Dropdown.Item>
-                            <Dropdown.Item href='/services'>
+                            <Dropdown.Item as={Link} to='/services'>
                                 Services
                             </Dropdown.Item>
-                            <Dropdown.Item href='/staff'>
+                            <Dropdown.Item as={Link} to='/staff'>
                                 Staff
                             </Dropdown.Item>
-                            <Dropdown.Item href='/contact'>
+                            <Dropdown.Item as={Link} to='/contact'>
                                 Contact
                             </Dropdown.Item>
                         </DropdownButton>
